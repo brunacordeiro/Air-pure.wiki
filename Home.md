@@ -1,67 +1,11 @@
+O Air-Pure realiza a leitura de variáveis do ambiente interno como Temperatura, Umidade, Dióxido de Carbono e Compostos Orgânicos Voláteis Totais. Esses fatores influênciam diretamente na saúde humana.
+ 
+*** Temperatura e Umidade**
 A qualidade do ar de um ambiente está diretamente relacionada ao conforto térmico dos ocupantes que, por sua vez, é determinado pelos sistemas de climatização. Nos ambientes climatizados a Temperatura Ambiente e Umidade Relativa do Ar interferem na qualidade do ar, principalmente durante a estiagem de chuvas em que o ar se encontra parcialmente seco, além disso a umidade auxilia no combate aos fungos que podem se desenvolver nos ambientes climatizados.
 
-`<!DOCTYPE html>
-<html lang="en">
-<head>
-<title>JavaScript - read JSON from URL</title>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
- <script>
-   	   
- $(function() {
-   setTime();
-   function setTime() {
-		var date = new Date().getTime();
-		  //var string = "Timestamp: "+date;
-		
-		//Adicionar cdg para atualizar
-		fetch('https://api.thingspeak.com/channels/1153475/feeds/last.json?api_key=G75ZY80ZLPN9OXEQ')
-		.then(response => response.json())
-		.then(data => {
-		
-		//temperatura
-		if (data.field1 < 27) {
-		document.getElementById("temperatura").style.color = '#08298A';
-		document.getElementById("temperatura").innerHTML = data.field1 +" °C";
-		
-		}
-		if (data.field1 >= 27) {
-		document.getElementById("temperatura").style.color = 'red';
-		document.getElementById("temperatura").innerHTML = data.field1 +" °C";
-		}
-		})
-		.catch(error => console.error(error))
-		
-			
-		//fim cdg atualizar
+*** Dióxido de Carbono **
+A concentração de CO2 em um ambiente interno atinge níveis superiores aos permitido na Resolução da ANVISA caso o nível de ventilação não seja adequado. Em ambientes climatizados a taxa de renovação do ar é baixa e a presença de pessoas provoca um aumento na concentração de CO2 em virtude do metabolismo, esse aumento causa uma redução no nível de oxigênio do ambiente e em consequência o organismo começa a desacelerar o metabolismo causando sono e irritabilidade, podendo afetar também a concentração dos ocupantes do local. Quando inalado taxas muito acima do estabelecido pela ANVISA, o CO2 causa desconforto e sintomas como sonolência, dores de cabeça, falta de concentração e redução de desempenho dentre outros  sintomas. Saiba mais
 
-		setTimeout(setTime, 3000);
-		  $('#setTime').html(string);
-        }
-	});
-	
-</script>
-
-<body>
-	<div class="div-float">
-		<h1 id="temperatura" style="text-align:center"></h1>
-		<p  class="div-texto" style="text-align:center">Temperatura</p>	
-		<p style="text-align:center">Faixa Recomendável: 20°C à 26°C</p>
-
-	</div>
-
-</body>
-
-<style rel="stylesheet" type="text/css">
-
-
-
-.div-texto{
-	  font-size:20px;
-	  color: #08298A;
-}
-
-.div-clear {
-	clear: center;
-}
-</style>
-</html>`
+*** Compostos Orgânicos Voláteis **
+Compostos orgânicos  voláteis  são  poluentes  atmosféricos  capazes  de provocar  uma  série  de  danos  à  saúde  dos  seres  humanos. São gases e vapores resultantes da queima incompleta e evaporação de combustíveis e de outros produtos orgânicos, sendo emitidos pelos veículos, pelas indústrias, pelos processos de estocagem e transferência de combustível etc. Muitos desses compostos, participam ativamente das reações de formação do ozônio.
+Dentre os compostos orgânicos voláteis presentes nas atmosferas urbanas estão os compostos aromáticos monocíclicos precursores do ozônio (O3) , em particular: benzeno (C6H6), tolueno (C7H8), etil-benzeno (C8H10) e xilenos (C8H10).  São comumente encontrados no ar durante o processo de pintura, provenientes da emissão de solventes orgânicos da tinta fresca ou utilizados para dissolver ou dispersar tintas, resinas e produtos de polimentos. Estas substâncias químicas atuam predominantemente sobre o sistema nervoso central como depressoras, que dependendo da concentração e do tempo de exposição, podem causar desde sonolência, tontura, fadiga até narcose e morte.
